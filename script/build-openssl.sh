@@ -68,6 +68,13 @@ do
       else
         HOST="iossimulator-xcrun"
       fi
+    elif [[ "$SDK_PLATFORM" == "xros" ]] || [[ "$SDK_PLATFORM" == "xrsimulator" ]]; then
+      # OpenSSL has no visionOS target: build the generic cross target for the visionOS triple.
+      HOST="iphoneos-cross"
+      XR_TRIPLE="$ARCH-apple-xros$MIN_VERSION"
+      if [[ "$SDK_PLATFORM" == "xrsimulator" ]]; then
+        XR_TRIPLE="$XR_TRIPLE-simulator"
+      fi
     else
       HOST="iphoneos-cross"
     fi
@@ -81,11 +88,16 @@ do
     export SDKROOT="$CROSS_TOP/SDKs/$CROSS_SDK"
     if [[ "$USE_XCRUN_TARGET" == "1" ]]; then
       unset CC
+    elif [[ -n "${XR_TRIPLE:-}" ]]; then
+      export CC="$CLANG -target $XR_TRIPLE"
     else
       export CC="$CLANG -arch $ARCH"
     fi
 
-    CONF="$CONF -m$SDK_PLATFORM-version-min=$MIN_VERSION"
+    # clang has no -mxros-version-min; the visionOS triple carries the minimum version.
+    if [[ -z "${XR_TRIPLE:-}" ]]; then
+      CONF="$CONF -m$SDK_PLATFORM-version-min=$MIN_VERSION"
+    fi
 
     perl ./Configure $HOST $CONF >> "$LOG" 2>&1
 

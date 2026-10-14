@@ -118,7 +118,7 @@ LIBSSH_VERSION=$(sed -n 's/^#define LIBSSH2_VERSION[[:space:]]*"\(.*\)"/\1/p' "$
 LIBSSH_VERSION_TAG="${LIBSSH_VERSION/_DEV/-dev}"
 LIBSSH_COMMIT=$(git -C "$LIBSSH_SOURCE" rev-parse --short=12 HEAD)
 OPENSSL_VERSION=${LIBSSL_TAG#openssl-}
-TAG="${LIBSSH_VERSION_TAG}.xibbon+g${LIBSSH_COMMIT}.openssl-${OPENSSL_VERSION}"
+TAG="${LIBSSH_VERSION_TAG}.xibbon+g${LIBSSH_COMMIT}.openssl-${OPENSSL_VERSION}.visionos"
 ZIPNAME=CSSH-$TAG.xcframework.zip
 DOWNLOAD_TAG="${TAG//+/%2B}"
 DOWNLOAD_ZIPNAME="${ZIPNAME//+/%2B}"
@@ -144,6 +144,8 @@ buildLibrary "$BUILD/appletvsimulator" "appletvsimulator" "AppleTVSimulator" "" 
 buildLibrary "$BUILD/appletvos" "appletvos" "AppleTVOS" "" "arm64" "9.0"
 buildLibrary "$BUILD/watchsimulator" "watchsimulator" "WatchSimulator" "" "x86_64 arm64" "2.0"
 buildLibrary "$BUILD/watchos" "watchos" "WatchOS" "" "armv7k arm64_32" "2.0"
+buildLibrary "$BUILD/xros" "xros" "XROS" "" "arm64" "1.0"
+buildLibrary "$BUILD/xrsimulator" "xrsimulator" "XRSimulator" "" "x86_64 arm64" "1.0"
 
 xcodebuild -create-xcframework \
  -library $BUILD/macosx/lib/libssh2.a \
@@ -162,6 +164,10 @@ xcodebuild -create-xcframework \
  -headers $BUILD/watchsimulator/include \
  -library $BUILD/watchos/lib/libssh2.a \
  -headers $BUILD/watchos/include \
+ -library $BUILD/xros/lib/libssh2.a \
+ -headers $BUILD/xros/include \
+ -library $BUILD/xrsimulator/lib/libssh2.a \
+ -headers $BUILD/xrsimulator/include \
  -output CSSH.xcframework
 
 zip --recurse-paths -X --quiet $ZIPNAME CSSH.xcframework

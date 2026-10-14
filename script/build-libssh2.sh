@@ -53,8 +53,18 @@ do
     export CC="$CLANG"
     export CPP="$CLANG -E"
     BUILD_TRIPLE=$(/bin/bash ./config.guess)
-    export CFLAGS="-arch $ARCH -pipe -no-cpp-precomp -isysroot $SDKROOT -m$SDK_PLATFORM-version-min=$MIN_VERSION"
-    export CPPFLAGS="-arch $ARCH -pipe -no-cpp-precomp -isysroot $SDKROOT -m$SDK_PLATFORM-version-min=$MIN_VERSION"
+    if [[ "$SDK_PLATFORM" == "xros" ]] || [[ "$SDK_PLATFORM" == "xrsimulator" ]]; then
+      # clang has no -mxros-version-min; the visionOS triple carries the minimum version.
+      XR_TRIPLE="$ARCH-apple-xros$MIN_VERSION"
+      if [[ "$SDK_PLATFORM" == "xrsimulator" ]]; then
+        XR_TRIPLE="$XR_TRIPLE-simulator"
+      fi
+      VERSION_FLAGS="-target $XR_TRIPLE"
+    else
+      VERSION_FLAGS="-arch $ARCH -m$SDK_PLATFORM-version-min=$MIN_VERSION"
+    fi
+    export CFLAGS="$VERSION_FLAGS -pipe -no-cpp-precomp -isysroot $SDKROOT"
+    export CPPFLAGS="$VERSION_FLAGS -pipe -no-cpp-precomp -isysroot $SDKROOT"
     if [[ "$EFFECTIVE_PLATFORM_NAME" == "-maccatalyst" ]]; then
         EXTRAFLAGS="-target $ARCH-apple-ios13.1-macabi -Wno-overriding-t-option"
         CFLAGS="${CFLAGS} ${EXTRAFLAGS}"
