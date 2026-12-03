@@ -89,7 +89,7 @@ set -e
 
 export BUILD_THREADS=$(sysctl -n hw.ncpu)
 LIBSSH_REMOTE_URL=git@github.com:xibbon/libssh2.git
-LIBSSH_COMMIT=293e451dcd343251650cbf6aa5ffcf8aebf03caf
+LIBSSH_COMMIT=1034d5622686662c2cd0f05da8c8533655228d03
 LIBSSL_TAG=openssl-3.5.6
 
 GIT_REMOTE_URL_UNFINISHED=`git config --get remote.origin.url|sed "s=^ssh://==; s=^https://==; s=:=/=; s/git@//; s/.git$//;"`
@@ -118,7 +118,7 @@ LIBSSH_VERSION=$(sed -n 's/^#define LIBSSH2_VERSION[[:space:]]*"\(.*\)"/\1/p' "$
 LIBSSH_VERSION_TAG="${LIBSSH_VERSION/_DEV/-dev}"
 LIBSSH_COMMIT=$(git -C "$LIBSSH_SOURCE" rev-parse --short=12 HEAD)
 OPENSSL_VERSION=${LIBSSL_TAG#openssl-}
-TAG="${LIBSSH_VERSION_TAG}.xibbon+g${LIBSSH_COMMIT}.openssl-${OPENSSL_VERSION}.visionos"
+TAG="${LIBSSH_VERSION_TAG}.xibbon+g${LIBSSH_COMMIT}.openssl-${OPENSSL_VERSION}"
 ZIPNAME=CSSH-$TAG.xcframework.zip
 DOWNLOAD_TAG="${TAG//+/%2B}"
 DOWNLOAD_ZIPNAME="${ZIPNAME//+/%2B}"
@@ -143,7 +143,7 @@ buildLibrary "$BUILD/macosx" "macosx" "MacOSX" "" "x86_64 arm64" "10.10"
 buildLibrary "$BUILD/appletvsimulator" "appletvsimulator" "AppleTVSimulator" "" "x86_64 arm64" "9.0"
 buildLibrary "$BUILD/appletvos" "appletvos" "AppleTVOS" "" "arm64" "9.0"
 buildLibrary "$BUILD/watchsimulator" "watchsimulator" "WatchSimulator" "" "x86_64 arm64" "2.0"
-buildLibrary "$BUILD/watchos" "watchos" "WatchOS" "" "armv7k arm64_32" "2.0"
+buildLibrary "$BUILD/watchos" "watchos" "WatchOS" "" "arm64_32 arm64" "2.0"
 buildLibrary "$BUILD/xros" "xros" "XROS" "" "arm64" "1.0"
 buildLibrary "$BUILD/xrsimulator" "xrsimulator" "XRSimulator" "" "x86_64 arm64" "1.0"
 
