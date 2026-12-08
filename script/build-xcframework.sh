@@ -89,7 +89,7 @@ set -e
 
 export BUILD_THREADS=$(sysctl -n hw.ncpu)
 LIBSSH_REMOTE_URL=git@github.com:xibbon/libssh2.git
-LIBSSH_COMMIT=1034d5622686662c2cd0f05da8c8533655228d03
+LIBSSH_COMMIT=be18f13e8e0260c6982d5e8b190b90c05bfea9dc
 LIBSSL_TAG=openssl-3.5.6
 
 GIT_REMOTE_URL_UNFINISHED=`git config --get remote.origin.url|sed "s=^ssh://==; s=^https://==; s=:=/=; s/git@//; s/.git$//;"`
