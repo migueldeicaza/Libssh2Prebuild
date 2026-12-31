@@ -89,7 +89,7 @@ set -e
 
 export BUILD_THREADS=$(sysctl -n hw.ncpu)
 LIBSSH_REMOTE_URL=git@github.com:xibbon/libssh2.git
-LIBSSH_COMMIT=21f85443af149c82d4b10e34bc4ccc473454578d
+LIBSSH_COMMIT=b5743d406b0a2c37be0ab6245bf3e90e3cbde652
 LIBSSL_TAG=openssl-3.5.6
 
 export ROOT_PATH=$(cd "$(dirname "$0")/.."; pwd -P)
