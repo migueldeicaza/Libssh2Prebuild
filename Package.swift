@@ -9,7 +9,7 @@ let package = Package(
     ],
     targets: [
         .binaryTarget(name: "CSSH",
-                      url: "https://github.com/migueldeicaza/Libssh2Prebuild/releases/download/1.11.2-dev.xibbon%2Bgb5743d406b0a.openssl-3.5.6/CSSH-1.11.2-dev.xibbon%2Bgb5743d406b0a.openssl-3.5.6.xcframework.zip",
-                      checksum: "21ce4a2620d7f2b6764ffca9a4974e57ced90e90716aa6ea3205252109f9b6c7")
+                      url: "https://github.com/migueldeicaza/Libssh2Prebuild/releases/download/1.11.2-dev.xibbon%2Bgd81f5ae16d1c.openssl-3.5.6/CSSH-1.11.2-dev.xibbon%2Bgd81f5ae16d1c.openssl-3.5.6.xcframework.zip",
+                      checksum: "cf0d5f532360327aacf73e77e8fbace13f455de6c6c19aeaf3b7fbddd47cb1a1")
     ]
 )
