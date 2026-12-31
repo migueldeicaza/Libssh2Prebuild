@@ -89,13 +89,13 @@ set -e
 
 export BUILD_THREADS=$(sysctl -n hw.ncpu)
 LIBSSH_REMOTE_URL=git@github.com:xibbon/libssh2.git
-LIBSSH_COMMIT=be18f13e8e0260c6982d5e8b190b90c05bfea9dc
+LIBSSH_COMMIT=21f85443af149c82d4b10e34bc4ccc473454578d
 LIBSSL_TAG=openssl-3.5.6
-
-GIT_REMOTE_URL_UNFINISHED=`git config --get remote.origin.url|sed "s=^ssh://==; s=^https://==; s=:=/=; s/git@//; s/.git$//;"`
 
 export ROOT_PATH=$(cd "$(dirname "$0")/.."; pwd -P)
 pushd $ROOT_PATH > /dev/null
+
+GIT_REMOTE_URL_UNFINISHED=`git config --get remote.origin.url|sed "s=^ssh://==; s=^https://==; s=:=/=; s/git@//; s/.git$//;"`
 
 export BUILD=$ROOT_PATH/build
 export TEMPPATH=$ROOT_PATH/temp
